@@ -12,7 +12,7 @@ window.STORE_DATA = {
       "cat": "العناية بالبشرة",
       "price": 848484,
       "desc": "سيروم لتفتيح البشرة وتوحيد اللون.",
-      "img": ""
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8AqE2N1vtyOUjAAZV_U5N0dIEJBNwAWI3sCvm_uSMw-7Vd90LD6diqc4v&s=10"
     },
     {
       "id": 2,
