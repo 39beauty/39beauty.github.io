@@ -243,7 +243,17 @@ const PLACEHOLDER = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns=
 const LS_KEY = "vault_v3", VAULT_PATH = "vault.enc.json";
 const ITER = 1500000, PAD = 32768, LOCK_MS = 5 * 60 * 1000, PUSH_DELAY = 20000;
 let A = null;   // {key,salt,db,cfg,_pass,remoteTs,sync} — في الذاكرة فقط ويُمسح عند القفل
-let lockTimer = null, pushT = null, mode = "login", pending = null, gens = {};
+let lockTimer = null, pushT = null, mode = "login", pending = null, gens = {}, siteVault = null;
+// جلب الخزنة المشفّرة المنشورة على نفس الموقع. الحالات: found / none (غير موجودة) / net (خطأ اتصال)
+async function fetchSiteVault(){
+  try{
+    const r = await fetch(VAULT_PATH + "?t=" + Date.now(), {cache:"no-store"});
+    if(r.status === 404) return {status:"none"};
+    if(!r.ok) return {status:"net"};
+    const b = JSON.parse(await r.text());
+    return (b && b.salt && b.iv && b.ct) ? {status:"found", blob:b} : {status:"none"};
+  }catch(_){ return {status:"net"}; }
+}
 let state = {cat:"الكل", q:"", sort:"", status:"all"};
 const hasGh = X => !!(X && X.cfg && X.cfg.token);
 
@@ -621,8 +631,16 @@ async function openLogin(m){
   if(A) return;
   if(!window.crypto || !crypto.subtle) return toast("افتح الموقع عبر رابط https");
   if(!m) pending = null;
-  const blob = await kvGet(LS_KEY).catch(() => null);
-  mode = m || (blob ? "login" : "create");
+  let blob = null, idbErr = false;
+  try{ blob = await kvGet(LS_KEY); }catch(_){ idbErr = true; }
+  siteVault = null;
+  if(!blob && !m){
+    // لا توجد خزنة على هذا الجهاز/المتصفح: ابحث عن الخزنة المشفّرة المنشورة على الموقع نفسه
+    const r = await fetchSiteVault();
+    if(r.status === "found") siteVault = r.blob;
+    else if(r.status === "net" || idbErr){ return toast("تعذّر التحقق من وجود عضويتك. تأكد من الاتصال بالإنترنت وأعد المحاولة"); }
+  }
+  mode = m || ((blob || siteVault) ? "login" : "create");
   closeAll();
   $("pw2L").hidden = $("pw2").hidden = $("cGen").hidden = $("cNote").hidden = mode !== "create";
   $("ghA").hidden = mode !== "connect";
@@ -631,7 +649,7 @@ async function openLogin(m){
   $("cNote").textContent = "⚠️ المستودع عام وسجله دائم: لا تنشئ العضوية بكلمة تجريبية أو ضعيفة، لأن أي نسخة تُرفع تبقى ظاهرة (مشفّرة) إلى الأبد. اترك المولّد يختار لك.";
   $("loginHint").textContent = {
     create:"أول مرة على هذا الجهاز: اضغط «اقتراح عشوائي» ليختار لك كلمة قوية جدًا، ثم احفظها في مدير كلمات مرور وعلى ورقة. لا يمكن استرجاعها إن نسيتها. إن كانت لديك بيانات سابقة على GitHub فاضغط «استعادة بياناتي من GitHub» بدل الإنشاء.",
-    login:"أدخل كلمة مرور عضويتك.",
+    login: siteVault ? "أدخل كلمة مرور عضويتك (هذا المتصفح جديد، سيتم جلب خزنتك المشفّرة من الموقع تلقائيًا)." : "أدخل كلمة مرور عضويتك.",
     import:"أدخل كلمة مرور النسخة الاحتياطية لاستعادة بياناتك على هذا الجهاز.",
     connect:"أدخل اسم حسابك والمستودع وكلمة مرور الخزنة. التوكن اختياري للقراءة فقط، ولازم للمزامنة والنشر. تُفك الخزنة على هذا الجهاز فقط."
   }[mode];
@@ -676,10 +694,16 @@ async function login(){
       A.remoteTs = Number(b.ts) || A.db.updatedAt || 0;
       await persist(true);
     } else {
-      const blob = m === "import" ? pending : await kvGet(LS_KEY);
+      let blob = m === "import" ? pending : await kvGet(LS_KEY).catch(() => null);
+      const fromSite = !blob && m === "login" && !!siteVault;
+      if(fromSite) blob = siteVault;
       A = await openBlob(blob, pw); A._pass = pw; A.sync = "ok";
-      A.remoteTs = A.db.updatedAt || 0;
-      if(m === "import"){ await persist(true); pending = null; }
+      A.remoteTs = fromSite ? (Number(blob.ts) || A.db.updatedAt || 0) : (A.db.updatedAt || 0);
+      if(fromSite && !A.cfg){
+        const h = location.hostname;   // مثال: 39beauty.github.io => الحساب 39beauty والمستودع 39beauty.github.io
+        if(/\.github\.io$/i.test(h)) A.cfg = {owner:h.split(".")[0], repo:h, token:"", branch:"main"};
+      }
+      if(m === "import" || fromSite){ await persist(true); pending = null; siteVault = null; }
     }
     closeAll(); renderAll(); touch(); toast("مرحبًا بك ✅");
     if(m === "login" && hasGh(A)) pullRemote();
