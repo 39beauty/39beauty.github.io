@@ -6,6 +6,16 @@ window.STORE_DATA = {
   },
   "products": [
     {
+      "id": 1796572553965,
+      "name": "سيروم فيتامين D",
+      "brand": "",
+      "cat": "عام",
+      "price": 546,
+      "nameFr": "Sérum à la vitamine D",
+      "desc": "",
+      "img": ""
+    },
+    {
       "id": 1,
       "name": "سيروم فيتامين C",
       "brand": "",
