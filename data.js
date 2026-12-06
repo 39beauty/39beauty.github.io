@@ -6,6 +6,16 @@ window.STORE_DATA = {
   },
   "products": [
     {
+      "id": 1796572659538,
+      "name": "شامبون علامة niveu",
+      "brand": "",
+      "cat": "عام",
+      "price": 564564,
+      "nameFr": "Shampooing de la marque Nivea",
+      "desc": "",
+      "img": ""
+    },
+    {
       "id": 1796572553965,
       "name": "سيروم فيتامين D",
       "brand": "",
