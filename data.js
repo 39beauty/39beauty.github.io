@@ -10,7 +10,7 @@ window.STORE_DATA = {
       "name": "سيروم فيتامين C",
       "brand": "",
       "cat": "العناية بالبشرة",
-      "price": 848484,
+      "price": 0,
       "desc": "سيروم لتفتيح البشرة وتوحيد اللون.",
       "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8AqE2N1vtyOUjAAZV_U5N0dIEJBNwAWI3sCvm_uSMw-7Vd90LD6diqc4v&s=10"
     },
