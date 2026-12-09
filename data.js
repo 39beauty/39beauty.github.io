@@ -12,8 +12,9 @@ window.STORE_DATA = {
       "cat": "عام",
       "price": 564564,
       "nameFr": "Shampooing de la marque Nivea",
+      "catFr": "Général",
       "desc": "",
-      "img": ""
+      "img": "https://static.sweetcare.com/img/prd/488/v-639069459140634464/garnier-027406xg_01.webp"
     },
     {
       "id": 1796572553965,
