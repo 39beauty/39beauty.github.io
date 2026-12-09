@@ -23,8 +23,9 @@ window.STORE_DATA = {
       "cat": "عام",
       "price": 546,
       "nameFr": "Sérum à la vitamine D",
+      "catFr": "Général",
       "desc": "",
-      "img": ""
+      "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT55GrEVW8DURibIf6ZU97jS9ohbOIJZQWgRskuQ7RTX7m-rCK4ZTqb0mQ&s=10"
     },
     {
       "id": 1,
