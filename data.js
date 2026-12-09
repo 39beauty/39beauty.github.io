@@ -8,6 +8,18 @@ window.STORE_DATA = {
   },
   "products": [
     {
+      "id": 1796826571003,
+      "name": "ميكسا غسول للوجه مضاد للتهيج للبشرة الحساسة بدون صابون 150 مل",
+      "brand": "MIXA",
+      "cat": "العناية بالبشرة",
+      "price": 900,
+      "nameFr": "MIXA Nettoyant Visage Anti-Réactions Peaux Réactives Sans Savon 150ml",
+      "catFr": "Soins de la peau",
+      "desc": "ميكسا هي علامة تجارية فرنسية متخصصة في العناية بالبشرة الحساسة منذ أكثر من قرن. تأسست العلامة التجارية على يد صيدلي، وسرعان ما أصبحت مرجعًا بفضل تركيباتها اللطيفة، غير مسببة للحساسية وغنية بالمكونات المغذية. سواء كان ذلك للوجه أو الجسم أو الشعر، تقدم ميكسا منتجات للعناية بالبشرة تناسب جميع أفراد الأسرة، من الأطفال إلى البالغين، سواء كانوا رجالًا أو نساءً. تجمع منتجات ميكسا بين الفعالية والأمان والراحة في الحياة اليومية. علامة تجارية موثوقة تجمع بين التقاليد والابتكار لتلبية احتياجات جميع أنواع البشرة، حتى الأكثر حساسية. كيف يمكن تنظيف البشرة الحساسة بلطف؟ غسول ميكسا المضاد للتهيج هو منظف لطيف، غني بالبانثينول الذي يهدئ البشرة على الفور وبمستخلصات البروبيوتيك التي تساعد على الحفاظ على توازن ميكروبيوم البشرة. غير مسببة للحساسية ومصنوعة بدون رغوة أو صابون، يزيل 100% من الشوائب دون إتلاف البشرة ويُعِدّها لاستقبال السيروم وكريم Mixa المضاد للتهيج.",
+      "descFr": "Mixa est une marque française experte des peaux sensibles depuis plus d'un siècle. Créée par un pharmacien, elle s’est rapidement imposée comme une référence grâce à ses formules douces, hypoallergéniques et enrichies en ingrédients nourrissants. Que ce soit pour le visage, le corps ou les cheveux, Mixa propose des soins de la peau adaptés à toute la famille, du bébé à l'adulte, homme ou femme. Les produits Mixa allient efficacité, sécurité et confort au quotidien. Une marque de confiance, qui associe tradition et innovation pour répondre aux besoins de toutes les peaux, même les plus délicates. Comment nettoyer en douceur une peau réactive ? Le soin nettoyant Mixa Anti-Réactions est un nettoyant doux, enrichi en panthénol qui apaise instantanément la peau et en extraits de probiotiques qui contribuent à préserver l'équilibre du microbiome cutané. Hypoallergénique et formulé sans mousse ni savon, il élimine 100 % des impuretés sans agresser la peau et la prépare à recevoir le sérum et la crème anti-réactions Mixa.",
+      "img": "https://m.media-amazon.com/images/I/51KOIcg8FDL._AC_SL1500_.jpg"
+    },
+    {
       "id": 1796826220739,
       "name": "كريم OMIC LightenUp المقاوم للشيخوخة وتفتيح البشرة | 100 مل",
       "brand": "",
